@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.bicirapida.controller.PrincipalController"
+            styleClass="root-pane">
+    <top>
+        <VBox spacing="8">
+            <padding><Insets top="14" right="18" bottom="10" left="18"/></padding>
+            <Label text="BiciRapida — Gestión de Equipos" styleClass="titulo-principal"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, modelo, RUT o cliente..." HBox.hgrow="ALWAYS"/>
+                <Button text="Nuevo" onAction="#onNuevoEquipo" styleClass="btn-primario"/>
+                <Button text="Editar" onAction="#onEditarEquipo"/>
+                <Button text="Revisión" onAction="#onVerRevision"/>
+                <Button text="Eliminar" onAction="#onEliminarEquipo"/>
+                <Button text="Refrescar" onAction="#onRefrescar"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaEquipos">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+                <TableColumn fx:id="colModelo" text="Modelo" prefWidth="200"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="240"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                <TableColumn fx:id="colCosto" text="Costo Jornada" prefWidth="130"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox>
+            <padding><Insets top="8" right="18" bottom="8" left="18"/></padding>
+            <Label fx:id="lblEstadoSistema" text="Listo"/>
+        </HBox>
+    </bottom>
+</BorderPane>
